@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-charcoal: #202522;
+  --color-forest: #34594A;
+  --color-forest-deep: #24443A;
+  --color-gold: #C8A878;
+  --color-gold-dark: #A98A5A;
+  --color-ivory: #F8F6F0;
+  --color-beige: #EDE8DF;
+  --color-muted: #85877F;
+  --color-ink: #292D29;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", ui-sans-system, system-ui, sans-serif;
+  --shadow-luxe: 0 24px 60px -18px rgba(32,37,34,.28);
+  --shadow-soft: 0 10px 36px -12px rgba(32,37,34,.18);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: #F8F6F0; color: #292D29; -webkit-font-smoothing: antialiased; }
+.dark body { background: #131613; color: #EDE8DF; }
+
+.font-display { font-family: var(--font-display); }
+
+::selection { background: #C8A878; color: #202522; }
+:focus-visible { outline: 2px solid #C8A878; outline-offset: 2px; border-radius: 4px; }
+
+/* elegant scrollbar */
+::-webkit-scrollbar { width: 10px; height: 8px; }
+::-webkit-scrollbar-track { background: #EDE8DF; }
+::-webkit-scrollbar-thumb { background: #34594A; border-radius: 99px; border: 2px solid #EDE8DF; }
+.dark ::-webkit-scrollbar-track { background:#1c201d; }
+.dark ::-webkit-scrollbar-thumb { background:#34594A; border-color:#1c201d; }
+
+input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .65; }
+.dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+input[type="range"] { accent-color: #34594A; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.img-zoom { transition: transform 1.1s cubic-bezier(.22,1,.36,1); }
+.group:hover .img-zoom { transform: scale(1.07); }
+
+.gold-line { background: linear-gradient(90deg, transparent, #C8A878, transparent); height:1px; }
+
+/* editorial marquee */
+.marquee { animation: marquee 46s linear infinite; will-change: transform; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
